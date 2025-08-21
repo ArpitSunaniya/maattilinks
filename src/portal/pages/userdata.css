@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@1,200&family=Montserrat:ital,wght@0,300;1,400&family=Poppins:ital,wght@1,100;1,200&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+   
+    
+}
+.con{
+text-align: center;
+width: 100vw;
+height: 250px;
+margin: 20% auto;
+padding: 25px 0;
+font-family: 'Montserrat', sans-serif;
+border: 1px solid;
+}
+.con button{
+    padding: 5px;
+    border-radius: 15px;
+}
+
+table th {
+    text-align: center; 
+ }
+table td {
+    text-align: center; 
+ }
+ td button a{
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+ }
+ .bts {
+  height: 32px;
+  width: 100px;
+  display: flex;
+  margin-bottom: 2px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+.bts {
+  height: 31px;
+  width: 85px;
+  display: flex;
+  margin-bottom: 3px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+ .bts:hover {
+   
+   color: white;
+ }
+ 
+
+
+ .userdata
+ {
+   width:100%;
+   overflow: scroll;
+ }

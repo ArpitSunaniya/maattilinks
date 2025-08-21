@@ -1,0 +1,221 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import '../userdata.css'
+import Pheader from './pheader';
+import Pfooter from './pfooter';
+import { useNavigate } from 'react-router-dom';
+import Modal from 'react-modal';
+import { HiOutlineChevronDoubleLeft , HiOutlineChevronDoubleRight} from "react-icons/hi";
+import { useAuth } from '../../../store/autha';
+import PSidebar from '../../../Common_file/PSidebar';
+import ReactPaginate from 'react-paginate';
+import { Table, Thead, Tbody, Tr, Th, Td } from 'react-super-responsive-table';
+import 'react-super-responsive-table/dist/SuperResponsiveTableStyle.css';
+
+const customStyles = {
+  content: {
+    top: '50%',
+    left: '50%',
+    right: 'auto',
+    bottom: 'auto',
+    height: '280px',
+    transform: 'translate(-45%, -50%)',
+
+  },
+};
+
+const Deployeduser = () => {
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const { adminlogin } = useAuth();
+  const [modalIsOpen, setIsOpen] = useState(false);
+  const [formData, setFormData] = useState();
+  const [itemDetails, setItemDetails] = useState('');
+  const [pageNumber, setPageNumber] = useState(0);
+  const userPerPage = 10;
+  const navigate = useNavigate();
+
+  function closeModal() {
+    setIsOpen(false);
+  }
+
+  useEffect(() => {
+    axios.get('https://maattilinks.in/portal/api/deploy-client-list')
+      .then((response) => {
+        setData(response.data.records);
+        console.log(response.data.records);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        console.error('Error fetching data:', error);
+        setIsLoading(false);
+      });
+  }, []);
+
+  const handleDisplay = async (id) => {
+    setIsOpen(true);
+    console.log(id);
+    const userid = { id };
+    setFormData({ ...formData, data: id });
+    await axios.post('https://maattilinks.in/portal/api/get-user-records', { userid })
+
+      .then((response) => {
+        setItemDetails(response.data.records)
+
+      })
+      .catch((error) => {
+        console.error('Error sending data:', error);
+      });
+  };
+  if (!adminlogin) {
+    navigate('/');
+  }
+  const [isopen, setIsopen] = useState(false)
+  const toggleCollapsible = () => {
+    setIsopen(!isopen);
+  }
+  const [isopens, setIsopens] = useState(false)
+  const toogleclients = () => {
+    setIsopens(!isopens);
+  }
+  const pageCount = Math.ceil(data.length / userPerPage);
+  const offset = pageNumber * userPerPage;
+  return (
+    <div>
+      <Pheader />
+
+      <div className='fbody'>
+        <Modal
+          isOpen={modalIsOpen}
+          onRequestClose={closeModal}
+          style={customStyles}
+          contentLabel="Details Modal"
+        > <div id='fbd'>
+            <button id='btncrs' onClick={closeModal}>X</button>
+          </div>
+          {itemDetails ? (
+            <div>
+              <p> <strong>CIN No:</strong> {itemDetails.cinNo}</p>
+              <p> <strong>Campaign:</strong> {itemDetails.campaign}</p>
+              <p> <strong>Company:</strong> {itemDetails.company}</p>
+              <p> <strong>Form Number:</strong> {itemDetails.formNumber}</p>
+              <p> <strong>Application Date:</strong>{itemDetails.applicationDate}</p>
+              <p> <strong>State:</strong> {itemDetails.state}</p>
+              <p> <strong>Applicant Name:</strong> {itemDetails.applicantName}</p>
+              <p><strong>Gender:</strong>{itemDetails.gender}</p>
+              <p> <strong>Father Name:</strong> {itemDetails.fatherName}</p>
+              <p> <strong>Mother Name:</strong> {itemDetails.motherName}</p>
+              <p> <strong>Father Occupation:</strong> {itemDetails.fatherOccupation}</p>
+              <p> <strong>Date of Birth:</strong>{itemDetails.dob}</p>
+              <p> <strong>Religion:</strong> {itemDetails.relegion}</p>
+              <p> <strong>Nationality:</strong> {itemDetails.nationality}</p>
+              <p> <strong>Cast Category:</strong> {itemDetails.castCategory}</p>
+              <p> <strong>Aadhaar:</strong> {itemDetails.aadhaar}</p>
+              <p> <strong>Permanent Address:</strong> {itemDetails.permanentAddress}</p>
+              <p> <strong>Mobile No:</strong>{itemDetails.mobileNo}</p>
+              <p> <strong>Relative Mobile No:</strong>{itemDetails.relativeMobileNo}</p>
+              <p> <strong>Email:</strong> {itemDetails.email}</p>
+              <p> <strong>Education:</strong> {itemDetails.education}</p>
+            </div>
+          ) : (
+            <p>Loading item details...</p>
+
+          )}
+
+        </Modal>
+      </div>
+
+      <div className="d-flex" id="wrapper">
+        <PSidebar />
+        <div id="page-content-wrapper">
+          <div className="container-fluid px-4">
+            <div className="row g-3 my-2 maindiv">
+              <div className="col-md-12"></div>
+              <Table className="table table-striped table-bordered w-1000%vw" id="formdata" >
+                <Thead>
+                  <Tr>
+                    <Th>S.NO</Th>
+                    <Th>CIN No</Th>
+                    <Th>Campaign</Th>
+                    <Th>Company</Th>
+                    <Th>Form Number</Th>
+                    <Th>Application Date</Th>
+                    <Th>State</Th>
+                    <Th>Applicant Name</Th>
+                    <Th>Gender</Th>
+                    <Th>Father Name</Th>
+                    <Th>Mother Name</Th>
+                    <Th>Father Occupation</Th>
+                    <Th>Date of Birth</Th>
+                    <Th>Religion</Th>
+                    <Th>Nationality</Th>
+                    <Th>Cast Category</Th>
+                    <Th>Aadhaar</Th>
+                    <Th>Permanent Address</Th>
+                    <Th>Mobile No</Th>
+                    <Th>Relative Mobile No</Th>
+                    <Th>Email</Th>
+                    <Th>Education</Th>
+                    <Th>Status</Th>
+                    <Th>Admin-Action</Th>
+                  </Tr>
+                </Thead>
+                <Tbody>
+                  {data && data
+                    .slice(offset, offset + userPerPage)
+                    .map((item, index) => (
+                      <Tr key={item.id}>
+                        <Td>{offset + index + 1}</Td>
+                        <Td>{item.cinNo}</Td>
+                        <Td>{item.campaign}</Td>
+                        <Td>{item.company}</Td>
+                        <Td>{item.formNumber}</Td>
+                        <Td>{item.applicationDate}</Td>
+                        <Td>{item.state}</Td>
+                        <Td>{item.applicantName}</Td>
+                        <Td>{item.itemDetails}</Td>
+                        <Td>{item.fatherName}</Td>
+                        <Td>{item.motherName}</Td>
+                        <Td>{item.fatherOccupation}</Td>
+                        <Td>{item.dob}</Td>
+                        <Td>{item.relegion}</Td>
+                        <Td>{item.nationality}</Td>
+                        <Td>{item.castCategory}</Td>
+                        <Td>{item.aadhaar}</Td>
+                        <Td>{item.permanentAddress}</Td>
+                        <Td>{item.mobileNo}</Td>
+                        <Td>{item.relativeMobileNo}</Td>
+                        <Td>{item.email}</Td>
+                        <Td>{item.education}</Td>
+                        <Td><b>Deployed</b></Td>
+                        <Td>
+                          <button id='i' type="button" className="btn btn-success bts" onClick={() => handleDisplay(item.id)}>
+                            <i class="fa fa-eye" aria-hidden="true"></i>
+                          </button>
+                        </Td>
+                      </Tr>
+                    ))}
+                </Tbody>
+              </Table>
+              {/* pagination */}
+              <ReactPaginate
+               previousLabel={<><HiOutlineChevronDoubleLeft /> Previous</>}
+               nextLabel={<>Next <HiOutlineChevronDoubleRight /></>}
+                pageCount={pageCount}
+                onPageChange={(selectedPage) => setPageNumber(selectedPage.selected)}
+                containerClassName={'pagination'}
+                previousLinkClassName={'pagination__link'}
+                nextLinkClassName={'pagination__link'}
+                disabledClassName={'pagination__link--disabled'}
+                activeClassName={'pagination__link--active'}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <Pfooter />
+    </div>
+  );
+}
+
+export default Deployeduser;

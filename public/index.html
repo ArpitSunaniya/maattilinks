@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/Maattilinks.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Web site created using create-react-app" />
+
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+  <!--favicon icon-->
+  <link rel="icon" href="assets/img/Maattilinks.png" type="image/png" sizes="16x16">
+
+  <!--title-->
+  <title>Maatti Links</title>
+
+  <!--build:css-->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+ <!-- endbuild -->
+
+</head>
+
+<body>
+  <div id="root"></div>
+  <button id="menu-toggle">Toggle Menu</button>
+  <!--build:js-->
+
+  <script src="assets/js/vendors/jquery-3.5.1.min.js"></script>
+  <script src="assets/js/vendors/popper.min.js"></script>
+  <script src="assets/js/vendors/bootstrap.min.js"></script>
+  <script src="assets/js/vendors/jquery.magnific-popup.min.js"></script>
+  <script src="assets/js/vendors/jquery.easing.min.js"></script>
+  <script src="assets/js/vendors/mixitup.min.js"></script>
+  <script src="assets/js/vendors/headroom.min.js"></script>
+  <script src="assets/js/vendors/smooth-scroll.min.js"></script>
+  <script src="assets/js/vendors/wow.min.js"></script>
+  <script src="assets/js/vendors/owl.carousel.min.js"></script>
+  <script src="assets/js/vendors/jquery.waypoints.min.js"></script>
+  <script src="assets/js/vendors/jquery.countdown.min.js"></script>
+  <script src="assets/js/vendors/validator.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("wrapper");
+    var toggleButton = document.getElementById("menu-toggle");
+
+    toggleButton.onclick = function () {
+      el.classList.toggle("toggled");
+    };
+  });
+  </script>
+  <!--endbuild-->
+
+</body>
+
+</html>
